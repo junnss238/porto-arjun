@@ -11,23 +11,24 @@
 
   <style>
     :root {
-      --bg: #0d0c0a;
-      --bg-warm: #141210;
-      --surface: #181512;
-      --surface-card: #1e1a16;
-      --surface-card-hover: #26211c;
-      --surface-border: rgba(235, 226, 214, 0.07);
-      --surface-border-hover: rgba(216, 180, 126, 0.4);
+      --bg: #0c0b09;
+      --bg-warm: #13110e;
+      --surface: #171411;
+      --surface-card: #1c1814;
+      --surface-card-hover: #241f1a;
+      --surface-border: rgba(235, 226, 214, 0.08);
+      --surface-border-hover: rgba(216, 180, 126, 0.45);
       
       --ink: #f7f3ec;
-      --ink-muted: #aaa193;
-      --ink-subtle: #6e6559;
+      --ink-muted: #aca396;
+      --ink-subtle: #70685e;
       
       --gold: #d8b47e;
-      --gold-bright: #f3d7a8;
-      --gold-dim: rgba(216, 180, 126, 0.14);
+      --gold-bright: #f4dcba;
+      --gold-dim: rgba(216, 180, 126, 0.12);
+      --gold-glow: rgba(216, 180, 126, 0.25);
       --terracotta: #c67a54;
-      --terracotta-dim: rgba(198, 122, 84, 0.16);
+      --terracotta-dim: rgba(198, 122, 84, 0.15);
 
       --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-fluid: cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -41,16 +42,22 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    /* Hide native scrollbars while retaining full smooth inertia */
     html {
       scroll-behavior: auto;
       background: var(--bg);
       color: var(--ink);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.75;
       background: var(--bg);
       color: var(--ink);
       overflow-x: hidden;
@@ -60,7 +67,7 @@
 
     ::selection {
       background: var(--gold);
-      color: #0d0c0a;
+      color: #0c0b09;
     }
 
     a, button {
@@ -69,31 +76,58 @@
       text-decoration: none;
     }
 
-    /* Film Grain Noise Texture */
+    /* Film Grain Noise Overlay */
     .film-grain {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 990;
-      opacity: 0.042;
+      opacity: 0.045;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Architectural Ambient Grid lines */
+    /* Deep Radial Lighting Vignette */
+    .radial-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(12, 11, 9, 0.75) 100%);
+    }
+
+    /* Celestial Rotating Compass Rose (Astronomical Chart backdrop) */
+    .celestial-chart {
+      position: absolute;
+      top: 50%;
+      right: 12vw;
+      width: 720px;
+      height: 720px;
+      transform: translate(50%, -50%);
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.42;
+      animation: celestialRotate 180s linear infinite;
+    }
+    @keyframes celestialRotate {
+      from { transform: translate(50%, -50%) rotate(0deg); }
+      to { transform: translate(50%, -50%) rotate(360deg); }
+    }
+
+    /* Blueprint Architectural Grid */
     .blueprint-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-size: 100px 100px;
+      background-size: 80px 80px;
       background-image: 
-        linear-gradient(to right, rgba(216, 180, 126, 0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(216, 180, 126, 0.022) 1px, transparent 1px);
-      mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 85%);
+        linear-gradient(to right, rgba(216, 180, 126, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(216, 180, 126, 0.02) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
     }
 
-    /* Dynamic Background Canvas (Golden Embers & Stardust) */
+    /* Generative Constellation & Stardust Canvas */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -103,7 +137,7 @@
       z-index: 2;
     }
 
-    /* Ambient Pulsing Glow Meshes */
+    /* Breathing Ambient Aurora Glows */
     .ambient-glow-wrapper {
       position: fixed;
       inset: 0;
@@ -114,37 +148,37 @@
     .ambient-glow {
       position: absolute;
       border-radius: 50%;
-      filter: blur(140px);
-      opacity: 0.45;
-      animation: ambientBreathe 16s ease-in-out infinite alternate;
+      filter: blur(150px);
+      opacity: 0.4;
+      animation: ambientBreathe 18s ease-in-out infinite alternate;
     }
     .glow-1 {
       top: -10vh;
       right: -5vw;
       width: 65vw;
       height: 65vw;
-      background: radial-gradient(circle, rgba(216, 180, 126, 0.18) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(216, 180, 126, 0.16) 0%, transparent 65%);
     }
     .glow-2 {
       bottom: -15vh;
       left: -10vw;
       width: 70vw;
       height: 70vw;
-      background: radial-gradient(circle, rgba(198, 122, 84, 0.16) 0%, transparent 65%);
-      animation-delay: -8s;
+      background: radial-gradient(circle, rgba(198, 122, 84, 0.14) 0%, transparent 65%);
+      animation-delay: -9s;
     }
     .glow-3 {
       top: 45vh;
-      left: 30vw;
+      left: 25vw;
       width: 45vw;
       height: 45vw;
-      background: radial-gradient(circle, rgba(160, 130, 90, 0.12) 0%, transparent 70%);
-      animation-delay: -4s;
+      background: radial-gradient(circle, rgba(160, 130, 90, 0.1) 0%, transparent 70%);
+      animation-delay: -4.5s;
     }
     @keyframes ambientBreathe {
-      0% { transform: scale(1) translate(0, 0); opacity: 0.35; }
-      50% { transform: scale(1.12) translate(-20px, 20px); opacity: 0.55; }
-      100% { transform: scale(0.95) translate(30px, -20px); opacity: 0.4; }
+      0% { transform: scale(1) translate(0, 0); opacity: 0.32; }
+      50% { transform: scale(1.15) translate(-25px, 25px); opacity: 0.52; }
+      100% { transform: scale(0.92) translate(35px, -20px); opacity: 0.36; }
     }
 
     /* Typography Classes */
@@ -204,7 +238,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #0d0c0a;
+      color: #0c0b09;
       opacity: 0;
       transform: scale(0.5);
       transition: opacity 0.25s, transform 0.25s;
@@ -212,7 +246,7 @@
     #cursor-circle.cursor-hover {
       width: 68px;
       height: 68px;
-      background: rgba(216, 180, 126, 0.16);
+      background: rgba(216, 180, 126, 0.15);
       border-color: var(--gold);
       backdrop-filter: blur(3px);
     }
@@ -221,7 +255,7 @@
       height: 90px;
       background: var(--gold);
       border-color: var(--gold);
-      box-shadow: 0 0 30px rgba(216, 180, 126, 0.4);
+      box-shadow: 0 0 32px rgba(216, 180, 126, 0.45);
     }
     #cursor-circle.cursor-view span {
       opacity: 1;
@@ -229,7 +263,7 @@
     }
 
     @media (hover: none) {
-      #cursor-dot, #cursor-circle { display: none; }
+      #cursor-dot, #cursor-circle { display: none !important; }
       body, a, button { cursor: auto; }
     }
 
@@ -248,6 +282,7 @@
     }
     #preloader.loaded {
       clip-path: inset(0 0 100% 0);
+      pointer-events: none;
     }
     .loader-top {
       display: flex;
@@ -295,7 +330,7 @@
     }
     nav.nav-bar.scrolled {
       padding: 18px 6vw;
-      background: rgba(13, 12, 10, 0.85);
+      background: rgba(12, 11, 9, 0.88);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--surface-border);
     }
@@ -326,7 +361,7 @@
     }
     .nav-logo-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 600;
       letter-spacing: 0.1em;
       color: var(--ink);
@@ -337,18 +372,18 @@
       gap: 12px;
       font-size: 12px;
       color: var(--ink-muted);
-      background: rgba(24, 21, 18, 0.6);
+      background: rgba(23, 20, 17, 0.65);
       border: 1px solid var(--surface-border);
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 100px;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
     .pulse-indicator {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #73ba85;
-      box-shadow: 0 0 10px rgba(115, 186, 133, 0.8);
+      box-shadow: 0 0 10px rgba(115, 186, 133, 0.85);
       position: relative;
     }
     .nav-links {
@@ -402,7 +437,7 @@
     }
     .nav-cta:hover {
       background: var(--gold);
-      color: #0d0c0a;
+      color: #0c0b09;
       border-color: var(--gold);
       box-shadow: 0 8px 30px rgba(216, 180, 126, 0.35);
     }
@@ -428,7 +463,7 @@
       overflow: hidden;
     }
     
-    /* 3D WebGL Sculpture Container */
+    /* 3D Kinetic Interactive Sculpture Container */
     .hero-3d-wrapper {
       position: absolute;
       top: 50%;
@@ -443,6 +478,7 @@
       width: 100%;
       height: 100%;
       outline: none;
+      display: block;
     }
     .sculpture-badge {
       position: absolute;
@@ -451,7 +487,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(24, 21, 18, 0.7);
+      background: rgba(23, 20, 17, 0.75);
       backdrop-filter: blur(12px);
       border: 1px solid var(--surface-border);
       padding: 8px 16px;
@@ -574,7 +610,7 @@
       gap: 90px;
     }
 
-    /* 3D Perspective Card with Specular Sheen */
+    /* 3D Perspective Card with Specular Sheen (Emil Kowalski Pattern) */
     .work-card {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -643,7 +679,7 @@
       position: absolute;
       top: 24px;
       left: 24px;
-      background: rgba(13, 12, 10, 0.8);
+      background: rgba(12, 11, 9, 0.82);
       backdrop-filter: blur(10px);
       padding: 6px 16px;
       border-radius: 100px;
@@ -874,7 +910,7 @@
     }
     .email-capsule:hover {
       background: var(--gold);
-      color: #0d0c0a;
+      color: #0c0b09;
       border-color: var(--gold);
       transform: scale(1.03);
       box-shadow: 0 16px 50px rgba(216, 180, 126, 0.38);
@@ -888,7 +924,7 @@
       transition: color 0.3s;
     }
     .email-capsule:hover .copy-icon {
-      color: #0d0c0a;
+      color: #0c0b09;
     }
 
     /* Footer */
@@ -931,7 +967,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(100px);
       background: var(--gold);
-      color: #0d0c0a;
+      color: #0c0b09;
       font-weight: 600;
       font-size: 13px;
       letter-spacing: 0.08em;
@@ -958,6 +994,9 @@
         width: 100%;
         height: 52vh;
         margin-top: 40px;
+      }
+      .celestial-chart {
+        display: none;
       }
       .hero-lower-grid {
         grid-template-columns: 1fr;
@@ -1016,13 +1055,34 @@
 </head>
 <body>
 
-  <!-- Film Grain Overlay -->
+  <!-- Film Grain Noise Overlay -->
   <div class="film-grain"></div>
 
-  <!-- Subtle Blueprint Grid lines -->
+  <!-- Deep Radial Lighting Vignette -->
+  <div class="radial-vignette"></div>
+
+  <!-- Blueprint Architectural Grid -->
   <div class="blueprint-grid"></div>
 
-  <!-- Dynamic Golden Dust / Ember Particles Canvas -->
+  <!-- Celestial Astrolabe Ring SVG (Rotating Backdrop) -->
+  <div class="celestial-chart">
+    <svg width="100%" height="100%" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="360" cy="360" r="340" stroke="rgba(216, 180, 126, 0.12)" stroke-width="1" stroke-dasharray="2 4"/>
+      <circle cx="360" cy="360" r="290" stroke="rgba(216, 180, 126, 0.08)" stroke-width="0.8"/>
+      <circle cx="360" cy="360" r="240" stroke="rgba(216, 180, 126, 0.15)" stroke-width="1.2" stroke-dasharray="6 8"/>
+      <circle cx="360" cy="360" r="160" stroke="rgba(198, 122, 84, 0.12)" stroke-width="0.8"/>
+      <line x1="360" y1="20" x2="360" y2="700" stroke="rgba(216, 180, 126, 0.08)" stroke-width="0.8"/>
+      <line x1="20" y1="360" x2="700" y2="360" stroke="rgba(216, 180, 126, 0.08)" stroke-width="0.8"/>
+      <line x1="120" y1="120" x2="600" y2="600" stroke="rgba(216, 180, 126, 0.05)" stroke-width="0.8"/>
+      <line x1="600" y1="120" x2="120" y2="600" stroke="rgba(216, 180, 126, 0.05)" stroke-width="0.8"/>
+      <circle cx="360" cy="70" r="4" fill="rgba(216, 180, 126, 0.35)"/>
+      <circle cx="360" cy="650" r="4" fill="rgba(216, 180, 126, 0.35)"/>
+      <circle cx="70" cy="360" r="4" fill="rgba(198, 122, 84, 0.35)"/>
+      <circle cx="650" cy="360" r="4" fill="rgba(198, 122, 84, 0.35)"/>
+    </svg>
+  </div>
+
+  <!-- Generative Constellation & Floating Stardust Canvas -->
   <canvas id="bg-canvas"></canvas>
 
   <!-- Ambient Breathing Warm Meshes -->
@@ -1139,24 +1199,21 @@
             <div class="work-visual" data-cursor="view">
               <div class="visual-bg-pattern" style="background: radial-gradient(circle at 75% 25%, #332619 0%, #151310 85%);"></div>
               
-              <!-- Bespoke Generative Blueprint: Constellation Nodes -->
+              <!-- Generative Blueprint: Constellation Core -->
               <svg width="280" height="280" viewBox="0 0 240 240" fill="none" style="position:relative; z-index:2; opacity:0.9;">
                 <circle cx="120" cy="120" r="95" stroke="#d8b47e" stroke-width="0.8" stroke-dasharray="3 6"/>
                 <circle cx="120" cy="120" r="65" stroke="rgba(216,180,126,0.3)" stroke-width="1.2"/>
                 <circle cx="120" cy="120" r="28" fill="rgba(216,180,126,0.12)" stroke="#d8b47e" stroke-width="1.2"/>
                 
-                <!-- Crosshairs -->
                 <path d="M120 10 V230 M10 120 H230" stroke="rgba(216,180,126,0.18)" stroke-width="0.8"/>
                 
-                <!-- Node Points -->
                 <circle cx="120" cy="55" r="5" fill="#d8b47e"/>
                 <circle cx="185" cy="120" r="5" fill="#d8b47e"/>
                 <circle cx="120" cy="185" r="5" fill="#d8b47e"/>
                 <circle cx="55" cy="120" r="5" fill="#c67a54"/>
                 
-                <!-- Orbital Ring Indicators -->
-                <circle cx="166" cy="74" r="3.5" fill="#f3d7a8"/>
-                <circle cx="74" cy="166" r="3.5" fill="#f3d7a8"/>
+                <circle cx="166" cy="74" r="3.5" fill="#f4dcba"/>
+                <circle cx="74" cy="166" r="3.5" fill="#f4dcba"/>
                 <line x1="120" y1="55" x2="166" y2="74" stroke="#d8b47e" stroke-width="0.8" stroke-dasharray="2 2"/>
                 <line x1="120" y1="185" x2="74" y2="166" stroke="#c67a54" stroke-width="0.8" stroke-dasharray="2 2"/>
               </svg>
@@ -1189,7 +1246,7 @@
             <div class="work-visual" data-cursor="view">
               <div class="visual-bg-pattern" style="background: radial-gradient(circle at 25% 75%, #352116 0%, #151310 85%);"></div>
               
-              <!-- Bespoke Generative Blueprint: Blackboard Mesh -->
+              <!-- Generative Blueprint: Blackboard Mesh -->
               <svg width="280" height="280" viewBox="0 0 240 240" fill="none" style="position:relative; z-index:2; opacity:0.9;">
                 <rect x="35" y="35" width="170" height="170" stroke="rgba(198,122,84,0.4)" stroke-width="0.8" stroke-dasharray="4 4"/>
                 <rect x="65" y="65" width="110" height="110" stroke="#d8b47e" stroke-width="1.2"/>
@@ -1231,7 +1288,7 @@
             <div class="work-visual" data-cursor="view">
               <div class="visual-bg-pattern" style="background: radial-gradient(circle at 65% 35%, #2d261e 0%, #12100d 85%);"></div>
               
-              <!-- Bespoke Generative Blueprint: Hexagonal Cryptographic Vault -->
+              <!-- Generative Blueprint: Hexagonal Cryptographic Vault -->
               <svg width="280" height="280" viewBox="0 0 240 240" fill="none" style="position:relative; z-index:2; opacity:0.9;">
                 <polygon points="120,25 210,77 210,181 120,233 30,181 30,77" stroke="#d8b47e" stroke-width="1.2"/>
                 <polygon points="120,55 180,90 180,160 120,195 60,160 60,90" stroke="rgba(216,180,126,0.3)" stroke-width="1"/>
@@ -1401,13 +1458,19 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 
   <script>
-    gsap.registerPlugin(ScrollTrigger);
-
+    /* ==========================================================================
+       01. ENVIRONMENT & ACCESSIBILITY CONFIG
+       ========================================================================== */
     const isTouch = matchMedia('(hover: none)').matches;
     const isSnap = new URLSearchParams(location.search).has('snap');
+    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
 
     /* ==========================================================================
-       01. LIVE CLOCK (Kudus, Indonesia / WIB UTC+7)
+       02. LIVE CLOCK (Kudus, Indonesia / WIB UTC+7)
        ========================================================================== */
     function updateClock() {
       const now = new Date();
@@ -1425,7 +1488,61 @@
     updateClock();
 
     /* ==========================================================================
-       02. LENIS SMOOTH SCROLL
+       03. ROBUST PRELOADER & HERO REVEAL
+       (Failsafe guarantees it never blocks user under any circumstances)
+       ========================================================================== */
+    const preloader = document.getElementById('preloader');
+    const loaderNum = document.getElementById('loader-num');
+    const loaderBar = document.getElementById('loader-bar');
+
+    let hasRevealed = false;
+    function startEntryAnimations() {
+      if (hasRevealed) return;
+      hasRevealed = true;
+
+      if (preloader) {
+        preloader.classList.add('loaded');
+        setTimeout(() => { preloader.style.display = 'none'; }, 1250);
+      }
+
+      if (window.gsap) {
+        const tl = gsap.timeline({ delay: 0.15 });
+        tl.from('.hero-eyebrow', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' })
+          .from('.hero-title-main', { opacity: 0, y: 40, duration: 1.15, ease: 'power4.out' }, '-=0.6')
+          .from('.hero-intro-text', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' }, '-=0.7')
+          .from('.metric-item', { opacity: 0, y: 28, stagger: 0.1, duration: 0.85, ease: 'power3.out' }, '-=0.7')
+          .from('#navbar', { opacity: 0, y: -20, duration: 0.8, ease: 'power3.out' }, '-=0.8')
+          .from('.sculpture-badge', { opacity: 0, scale: 0.85, duration: 0.8, ease: 'power3.out' }, '-=0.5');
+      }
+    }
+
+    if (isSnap || prefersReducedMotion) {
+      if (preloader) preloader.style.display = 'none';
+      startEntryAnimations();
+    } else {
+      let counter = { val: 0 };
+      if (window.gsap) {
+        gsap.to(counter, {
+          val: 100,
+          duration: 1.35,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            const current = Math.round(counter.val);
+            if (loaderNum) loaderNum.textContent = String(current).padStart(3, '0');
+            if (loaderBar) loaderBar.style.width = current + '%';
+          },
+          onComplete: startEntryAnimations
+        });
+      } else {
+        startEntryAnimations();
+      }
+
+      // Hard safety timeout
+      setTimeout(startEntryAnimations, 3000);
+    }
+
+    /* ==========================================================================
+       04. LENIS SMOOTH SCROLL (With GSAP ScrollTrigger Integration)
        ========================================================================== */
     let lenis = null;
     if (!isTouch && window.Lenis) {
@@ -1436,13 +1553,15 @@
         smoothWheel: true,
         wheelMultiplier: 0.95
       });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
+      if (window.ScrollTrigger) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
     }
 
     /* ==========================================================================
-       03. DYNAMIC BACKGROUND: GOLDEN DUST & EMBERS CANVAS
+       05. GENERATIVE CONSTELLATION & DUST FILAMENT CANVAS
        ========================================================================== */
     const bgCanvas = document.getElementById('bg-canvas');
     if (bgCanvas) {
@@ -1455,7 +1574,7 @@
         h = bgCanvas.height = window.innerHeight;
       });
 
-      const particleCount = isTouch ? 35 : 75;
+      const particleCount = isTouch ? 40 : 85;
       const particles = [];
 
       for (let i = 0; i < particleCount; i++) {
@@ -1463,9 +1582,9 @@
           x: Math.random() * w,
           y: Math.random() * h,
           radius: Math.random() * 1.8 + 0.4,
-          speedY: Math.random() * 0.35 + 0.12,
+          speedY: Math.random() * 0.32 + 0.12,
           speedX: (Math.random() - 0.5) * 0.25,
-          alpha: Math.random() * 0.6 + 0.15,
+          alpha: Math.random() * 0.55 + 0.15,
           color: Math.random() > 0.4 ? 'rgba(216, 180, 126,' : 'rgba(198, 122, 84,',
           phase: Math.random() * Math.PI * 2
         });
@@ -1485,16 +1604,17 @@
 
         // Subtle interactive mouse ambient light
         const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 450);
-        grad.addColorStop(0, 'rgba(216, 180, 126, 0.035)');
+        grad.addColorStop(0, 'rgba(216, 180, 126, 0.038)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
+        // Update & Render Particles
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.phase += 0.015;
           p.y -= p.speedY;
-          p.x += p.speedX + Math.sin(p.phase) * 0.3;
+          p.x += p.speedX + Math.sin(p.phase) * 0.28;
 
           // Wrap around viewport
           if (p.y < -10) {
@@ -1504,21 +1624,37 @@
           if (p.x < -10) p.x = w + 10;
           if (p.x > w + 10) p.x = -10;
 
-          // Parallax push from cursor
+          // Mouse proximity repulsion/swirl
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
+          if (dist < 130) {
             const angle = Math.atan2(dy, dx);
-            const force = (120 - dist) * 0.03;
+            const force = (130 - dist) * 0.03;
             p.x += Math.cos(angle) * force;
             p.y += Math.sin(angle) * force;
           }
 
+          // Draw Particle Node
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fillStyle = p.color + p.alpha + ')';
           ctx.fill();
+
+          // Connect nearby nodes with delicate constellation filaments
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const pDist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (pDist < 95) {
+              const linkAlpha = (1 - pDist / 95) * 0.14;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(216, 180, 126, ${linkAlpha})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
         }
 
         requestAnimationFrame(renderBgParticles);
@@ -1527,245 +1663,272 @@
     }
 
     /* ==========================================================================
-       04. THREE.JS PROCEDURAL 3D KINETIC SCULPTURE (Armillary Toroid)
+       06. 3D KINETIC SCULPTURE WITH LUXURY 2D CANVAS FAILSAFE
+       (Runs Three.js WebGL when supported; gracefully renders 2D Astrolabe if WebGL is absent)
        ========================================================================== */
     const container3d = document.getElementById('sculpture-container');
     const canvas3d = document.getElementById('hero-canvas');
 
+    let webGlSuccess = false;
+
     if (container3d && canvas3d && window.THREE) {
-      const scene = new THREE.Scene();
+      try {
+        const scene = new THREE.Scene();
 
-      const camera = new THREE.PerspectiveCamera(
-        42,
-        container3d.clientWidth / container3d.clientHeight,
-        0.1,
-        1000
-      );
-      camera.position.set(0, 0, 7.2);
+        const camera = new THREE.PerspectiveCamera(
+          42,
+          container3d.clientWidth / container3d.clientHeight,
+          0.1,
+          1000
+        );
+        camera.position.set(0, 0, 7.2);
 
-      const renderer = new THREE.WebGLRenderer({
-        canvas: canvas3d,
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setSize(container3d.clientWidth, container3d.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      // Group holding the entire sculpture
-      const sculptureGroup = new THREE.Group();
-      scene.add(sculptureGroup);
-
-      // Materials: Brushed Golden Brass & Antique Obsidian
-      const goldRingMat = new THREE.MeshStandardMaterial({
-        color: 0xd8b47e,
-        metalness: 0.95,
-        roughness: 0.22,
-        wireframe: false
-      });
-
-      const bronzeRingMat = new THREE.MeshStandardMaterial({
-        color: 0xc67a54,
-        metalness: 0.92,
-        roughness: 0.28,
-        wireframe: false
-      });
-
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0x181410,
-        emissive: 0x221a12,
-        metalness: 0.96,
-        roughness: 0.15,
-        wireframe: false
-      });
-
-      const wireOverlayMat = new THREE.MeshBasicMaterial({
-        color: 0xf3d7a8,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.22
-      });
-
-      // 1. Central Torus Knot Core
-      const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.28, 120, 32, 2, 3);
-      const coreMesh = new THREE.Mesh(knotGeo, coreMat);
-      const coreWire = new THREE.Mesh(knotGeo, wireOverlayMat);
-      sculptureGroup.add(coreMesh);
-      sculptureGroup.add(coreWire);
-
-      // 2. Gyroscopic Armillary Rings
-      const ring1Geo = new THREE.TorusGeometry(2.1, 0.024, 24, 100);
-      const ring1 = new THREE.Mesh(ring1Geo, goldRingMat);
-      sculptureGroup.add(ring1);
-
-      const ring2Geo = new THREE.TorusGeometry(2.35, 0.02, 24, 100);
-      const ring2 = new THREE.Mesh(ring2Geo, bronzeRingMat);
-      ring2.rotation.x = Math.PI / 3;
-      sculptureGroup.add(ring2);
-
-      const ring3Geo = new THREE.TorusGeometry(2.6, 0.022, 24, 100);
-      const ring3 = new THREE.Mesh(ring3Geo, goldRingMat);
-      ring3.rotation.y = Math.PI / 2.5;
-      sculptureGroup.add(ring3);
-
-      // 3. Orbiting Gold Sparks Constellation
-      const sparkCount = 65;
-      const sparkGeo = new THREE.BufferGeometry();
-      const sparkPositions = new Float32Array(sparkCount * 3);
-      for (let i = 0; i < sparkCount * 3; i += 3) {
-        const u = Math.random();
-        const v = Math.random();
-        const theta = u * 2.0 * Math.PI;
-        const phi = Math.acos(2.0 * v - 1.0);
-        const r = 2.0 + Math.random() * 1.2;
-        sparkPositions[i] = r * Math.sin(phi) * Math.cos(theta);
-        sparkPositions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
-        sparkPositions[i + 2] = r * Math.cos(phi);
-      }
-      sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
-      const sparkMat = new THREE.PointsMaterial({
-        color: 0xf3d7a8,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.75
-      });
-      const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
-      sculptureGroup.add(sparkPoints);
-
-      // 4. Studio Lighting Rig
-      const ambientLight = new THREE.AmbientLight(0xffeedd, 0.6);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.PointLight(0xffdfa8, 2.8, 25);
-      keyLight.position.set(5, 5, 5);
-      scene.add(keyLight);
-
-      const fillLight = new THREE.PointLight(0xc67a54, 2.2, 25);
-      fillLight.position.set(-6, -4, 4);
-      scene.add(fillLight);
-
-      const rimLight = new THREE.PointLight(0xffffff, 1.2, 20);
-      rimLight.position.set(0, 6, -6);
-      scene.add(rimLight);
-
-      // Mouse Parallax Lerp
-      let mouseX = 0, mouseY = 0;
-      let targetRotX = 0, targetRotY = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth) * 2 - 1;
-        const y = -(e.clientY / window.innerHeight) * 2 + 1;
-        targetRotY = x * 0.45;
-        targetRotX = -y * 0.35;
-      });
-
-      // Responsive Resize
-      window.addEventListener('resize', () => {
-        if (!container3d) return;
-        camera.aspect = container3d.clientWidth / container3d.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container3d.clientWidth, container3d.clientHeight);
-      });
-
-      // Render Loop
-      let clock = new THREE.Clock();
-      function animate3D() {
-        requestAnimationFrame(animate3D);
-
-        const delta = clock.getDelta();
-        const time = clock.getElapsedTime();
-
-        // Harmonious Gyroscopic Rotations
-        ring1.rotation.z += 0.4 * delta;
-        ring1.rotation.x += 0.25 * delta;
-
-        ring2.rotation.y += 0.32 * delta;
-        ring2.rotation.z += 0.18 * delta;
-
-        ring3.rotation.x += 0.28 * delta;
-        ring3.rotation.y += 0.35 * delta;
-
-        coreMesh.rotation.x = time * 0.28;
-        coreMesh.rotation.y = time * 0.38;
-        coreWire.rotation.x = time * 0.28;
-        coreWire.rotation.y = time * 0.38;
-
-        sparkPoints.rotation.y = -time * 0.12;
-
-        // Subtle floating levitation
-        sculptureGroup.position.y = Math.sin(time * 1.2) * 0.12;
-
-        // Mouse Parallax Interpolation
-        mouseX += (targetRotX - mouseX) * 0.05;
-        mouseY += (targetRotY - mouseY) * 0.05;
-        sculptureGroup.rotation.x = mouseX;
-        sculptureGroup.rotation.y = mouseY;
-
-        renderer.render(scene, camera);
-      }
-      animate3D();
-
-      // ScrollTrigger Parallax for 3D Sculpture
-      if (!isSnap && window.ScrollTrigger) {
-        gsap.to(sculptureGroup.position, {
-          y: -1.5,
-          z: -1.8,
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2
-          }
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas3d,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
         });
+        renderer.setSize(container3d.clientWidth, container3d.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const sculptureGroup = new THREE.Group();
+        scene.add(sculptureGroup);
+
+        // Materials: Brushed Golden Brass & Antique Obsidian
+        const goldRingMat = new THREE.MeshStandardMaterial({
+          color: 0xd8b47e,
+          metalness: 0.95,
+          roughness: 0.22
+        });
+
+        const bronzeRingMat = new THREE.MeshStandardMaterial({
+          color: 0xc67a54,
+          metalness: 0.92,
+          roughness: 0.28
+        });
+
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x181410,
+          emissive: 0x241b12,
+          metalness: 0.96,
+          roughness: 0.15
+        });
+
+        const wireOverlayMat = new THREE.MeshBasicMaterial({
+          color: 0xf4dcba,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.22
+        });
+
+        // 1. Central Torus Knot Core
+        const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.28, 120, 32, 2, 3);
+        const coreMesh = new THREE.Mesh(knotGeo, coreMat);
+        const coreWire = new THREE.Mesh(knotGeo, wireOverlayMat);
+        sculptureGroup.add(coreMesh);
+        sculptureGroup.add(coreWire);
+
+        // 2. Gyroscopic Armillary Rings
+        const ring1Geo = new THREE.TorusGeometry(2.1, 0.024, 24, 100);
+        const ring1 = new THREE.Mesh(ring1Geo, goldRingMat);
+        sculptureGroup.add(ring1);
+
+        const ring2Geo = new THREE.TorusGeometry(2.35, 0.02, 24, 100);
+        const ring2 = new THREE.Mesh(ring2Geo, bronzeRingMat);
+        ring2.rotation.x = Math.PI / 3;
+        sculptureGroup.add(ring2);
+
+        const ring3Geo = new THREE.TorusGeometry(2.6, 0.022, 24, 100);
+        const ring3 = new THREE.Mesh(ring3Geo, goldRingMat);
+        ring3.rotation.y = Math.PI / 2.5;
+        sculptureGroup.add(ring3);
+
+        // 3. Orbiting Gold Sparks Constellation
+        const sparkCount = 65;
+        const sparkGeo = new THREE.BufferGeometry();
+        const sparkPositions = new Float32Array(sparkCount * 3);
+        for (let i = 0; i < sparkCount * 3; i += 3) {
+          const u = Math.random();
+          const v = Math.random();
+          const theta = u * 2.0 * Math.PI;
+          const phi = Math.acos(2.0 * v - 1.0);
+          const r = 2.0 + Math.random() * 1.2;
+          sparkPositions[i] = r * Math.sin(phi) * Math.cos(theta);
+          sparkPositions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+          sparkPositions[i + 2] = r * Math.cos(phi);
+        }
+        sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
+        const sparkMat = new THREE.PointsMaterial({
+          color: 0xf4dcba,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.75
+        });
+        const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
+        sculptureGroup.add(sparkPoints);
+
+        // 4. Studio Lighting Rig
+        const ambientLight = new THREE.AmbientLight(0xffeedd, 0.65);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.PointLight(0xffdfa8, 2.8, 25);
+        keyLight.position.set(5, 5, 5);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.PointLight(0xc67a54, 2.2, 25);
+        fillLight.position.set(-6, -4, 4);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(0xffffff, 1.2, 20);
+        rimLight.position.set(0, 6, -6);
+        scene.add(rimLight);
+
+        // Mouse Parallax Lerp
+        let mouseX = 0, mouseY = 0;
+        let targetRotX = 0, targetRotY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          const x = (e.clientX / window.innerWidth) * 2 - 1;
+          const y = -(e.clientY / window.innerHeight) * 2 + 1;
+          targetRotY = x * 0.45;
+          targetRotX = -y * 0.35;
+        });
+
+        // Resize
+        window.addEventListener('resize', () => {
+          if (!container3d) return;
+          camera.aspect = container3d.clientWidth / container3d.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container3d.clientWidth, container3d.clientHeight);
+        });
+
+        // Render Loop
+        let clock = new THREE.Clock();
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+
+          const delta = clock.getDelta();
+          const time = clock.getElapsedTime();
+
+          ring1.rotation.z += 0.4 * delta;
+          ring1.rotation.x += 0.25 * delta;
+
+          ring2.rotation.y += 0.32 * delta;
+          ring2.rotation.z += 0.18 * delta;
+
+          ring3.rotation.x += 0.28 * delta;
+          ring3.rotation.y += 0.35 * delta;
+
+          coreMesh.rotation.x = time * 0.28;
+          coreMesh.rotation.y = time * 0.38;
+          coreWire.rotation.x = time * 0.28;
+          coreWire.rotation.y = time * 0.38;
+
+          sparkPoints.rotation.y = -time * 0.12;
+
+          sculptureGroup.position.y = Math.sin(time * 1.2) * 0.12;
+
+          mouseX += (targetRotX - mouseX) * 0.05;
+          mouseY += (targetRotY - mouseY) * 0.05;
+          sculptureGroup.rotation.x = mouseX;
+          sculptureGroup.rotation.y = mouseY;
+
+          renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // Scroll Parallax Scrub
+        if (!isSnap && window.ScrollTrigger) {
+          gsap.to(sculptureGroup.position, {
+            y: -1.5,
+            z: -1.8,
+            scrollTrigger: {
+              trigger: '#hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
+        }
+
+        webGlSuccess = true;
+      } catch (err) {
+        console.warn('WebGL init bypassed or failed, falling back to 2D Celestial Canvas:', err);
+        webGlSuccess = false;
+      }
+    }
+
+    // 2D Canvas Astrolabe Fallback if WebGL failed
+    if (!webGlSuccess && canvas3d) {
+      const ctx2d = canvas3d.getContext('2d');
+      if (ctx2d) {
+        let cw = (canvas3d.width = container3d.clientWidth * 2);
+        let ch = (canvas3d.height = container3d.clientHeight * 2);
+
+        window.addEventListener('resize', () => {
+          if (!container3d) return;
+          cw = canvas3d.width = container3d.clientWidth * 2;
+          ch = canvas3d.height = container3d.clientHeight * 2;
+        });
+
+        let angle = 0;
+        function render2DFallback() {
+          ctx2d.clearRect(0, 0, cw, ch);
+          angle += 0.008;
+
+          const cx = cw / 2;
+          const cy = ch / 2;
+          const baseR = Math.min(cw, ch) * 0.36;
+
+          // Triple Rotating Gyroscopic Rings with Tick marks
+          for (let r = 0; r < 3; r++) {
+            const rot = angle * (r === 1 ? -1.2 : 0.9) + (r * Math.PI / 3);
+            const radius = baseR * (0.65 + r * 0.22);
+
+            ctx2d.save();
+            ctx2d.translate(cx, cy);
+            ctx2d.rotate(rot);
+
+            ctx2d.beginPath();
+            ctx2d.ellipse(0, 0, radius, radius * 0.42, rot, 0, Math.PI * 2);
+            ctx2d.strokeStyle = r === 1 ? 'rgba(198, 122, 84, 0.45)' : 'rgba(216, 180, 126, 0.55)';
+            ctx2d.lineWidth = 2.2;
+            ctx2d.stroke();
+
+            // Ring Node Marker
+            ctx2d.beginPath();
+            ctx2d.arc(radius, 0, 4.5, 0, Math.PI * 2);
+            ctx2d.fillStyle = '#f4dcba';
+            ctx2d.shadowColor = '#d8b47e';
+            ctx2d.shadowBlur = 10;
+            ctx2d.fill();
+
+            ctx2d.restore();
+          }
+
+          // Center Core
+          ctx2d.save();
+          ctx2d.translate(cx, cy);
+          ctx2d.beginPath();
+          ctx2d.arc(0, 0, baseR * 0.24, 0, Math.PI * 2);
+          ctx2d.fillStyle = '#1c1814';
+          ctx2d.strokeStyle = '#d8b47e';
+          ctx2d.lineWidth = 2;
+          ctx2d.shadowColor = 'rgba(216, 180, 126, 0.4)';
+          ctx2d.shadowBlur = 24;
+          ctx2d.fill();
+          ctx2d.stroke();
+          ctx2d.restore();
+
+          requestAnimationFrame(render2DFallback);
+        }
+        render2DFallback();
       }
     }
 
     /* ==========================================================================
-       05. PRELOADER & HERO REVEAL CHOREOGRAPHY
-       ========================================================================== */
-    const preloader = document.getElementById('preloader');
-    const loaderNum = document.getElementById('loader-num');
-    const loaderBar = document.getElementById('loader-bar');
-
-    function startEntryAnimations() {
-      preloader.classList.add('loaded');
-      
-      const tl = gsap.timeline({ delay: 0.2 });
-      tl.from('.hero-eyebrow', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' })
-        .from('.hero-title-main', { opacity: 0, y: 40, duration: 1.15, ease: 'power4.out' }, '-=0.6')
-        .from('.hero-intro-text', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' }, '-=0.7')
-        .from('.metric-item', { opacity: 0, y: 28, stagger: 0.1, duration: 0.85, ease: 'power3.out' }, '-=0.7')
-        .from('#navbar', { opacity: 0, y: -20, duration: 0.8, ease: 'power3.out' }, '-=0.8')
-        .from('.sculpture-badge', { opacity: 0, scale: 0.85, duration: 0.8, ease: 'power3.out' }, '-=0.5');
-    }
-
-    if (isSnap) {
-      preloader.style.display = 'none';
-      startEntryAnimations();
-    } else {
-      let counter = { val: 0 };
-      gsap.to(counter, {
-        val: 100,
-        duration: 1.4,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          const current = Math.round(counter.val);
-          loaderNum.textContent = String(current).padStart(3, '0');
-          loaderBar.style.width = current + '%';
-        },
-        onComplete: startEntryAnimations
-      });
-
-      // Safety failsafe timeout
-      setTimeout(() => {
-        if (!preloader.classList.contains('loaded')) {
-          startEntryAnimations();
-        }
-      }, 4000);
-    }
-
-    /* ==========================================================================
-       06. NAVBAR SCROLL EFFECT
+       07. NAVBAR SCROLL EFFECT
        ========================================================================== */
     window.addEventListener('scroll', () => {
       const nav = document.getElementById('navbar');
@@ -1777,7 +1940,7 @@
     });
 
     /* ==========================================================================
-       07. BESPOKE DUAL CURSOR
+       08. BESPOKE DUAL CURSOR
        ========================================================================== */
     if (!isTouch) {
       const cursorDot = document.getElementById('cursor-dot');
@@ -1813,7 +1976,7 @@
     }
 
     /* ==========================================================================
-       08. 3D CARD PERSPECTIVE TILT WITH SPECULAR SHEEN (Emil Craft)
+       09. 3D CARD PERSPECTIVE TILT WITH SPECULAR SHEEN (Emil Craft)
        ========================================================================== */
     if (!isTouch) {
       document.querySelectorAll('.work-card').forEach((card) => {
@@ -1824,15 +1987,12 @@
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
 
-          // Set specular gradient coordinates
           card.style.setProperty('--mouse-x', `${x}px`);
           card.style.setProperty('--mouse-y', `${y}px`);
 
-          // Normalized coordinates: -1 to 1
           const normX = (x / rect.width) * 2 - 1;
           const normY = (y / rect.height) * 2 - 1;
 
-          // Smooth 3D tilt
           gsap.to(card, {
             rotationY: normX * 4.5,
             rotationX: -normY * 4.5,
@@ -1872,7 +2032,7 @@
     }
 
     /* ==========================================================================
-       09. MAGNETIC BUTTONS (Emil Interaction Pattern)
+       10. MAGNETIC BUTTONS (Emil Interaction Pattern)
        ========================================================================== */
     if (!isTouch) {
       document.querySelectorAll('.magnetic').forEach((btn) => {
@@ -1901,9 +2061,9 @@
     }
 
     /* ==========================================================================
-       10. SCROLLTRIGGER STAGGER REVEALS
+       11. SCROLLTRIGGER STAGGER REVEALS (GSAP Best Practices)
        ========================================================================== */
-    if (!isSnap) {
+    if (!isSnap && !prefersReducedMotion && window.ScrollTrigger) {
       // Work Cards Entrance
       document.querySelectorAll('.work-card').forEach((card) => {
         gsap.from(card, {
@@ -1947,7 +2107,7 @@
     }
 
     /* ==========================================================================
-       11. COPY EMAIL TO CLIPBOARD WITH TOAST
+       12. COPY EMAIL TO CLIPBOARD WITH TOAST
        ========================================================================== */
     const copyBtn = document.getElementById('copy-email-btn');
     const toast = document.getElementById('toast');
